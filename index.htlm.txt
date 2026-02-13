@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        font-family:Arial, Helvetica, sans-serif;
+        overflow:hidden;
+    }
+
+    h1{
+        color:white;
+        text-align:center;
+        font-size:40px;
+        text-shadow:2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .botones{
+        margin-top:30px;
+        position:relative;
+        width:400px;
+        height:200px;
+    }
+
+    button{
+        padding:15px 30px;
+        font-size:20px;
+        border:none;
+        border-radius:15px;
+        cursor:pointer;
+        transition:0.3s;
+        position:absolute;
+    }
+
+    #si{
+        background-color:#ff4d6d;
+        color:white;
+        left:50px;
+    }
+
+    #si:hover{
+        transform:scale(1.1);
+    }
+
+    #no{
+        background-color:#444;
+        color:white;
+        right:50px;
+    }
+
+    #mensaje{
+        margin-top:20px;
+        font-size:22px;
+        color:white;
+        text-align:center;
+        width:80%;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>¿Quieres ser mi 14 de Febrero? 💘</h1>
+
+<div class="botones">
+    <button id="si">SÍ 💖</button>
+    <button id="no">NO 😢</button>
+</div>
+
+<div id="mensaje"></div>
+
+<script>
+
+let mensajes = [
+"¿Segura segurisisisisiismaaaaa amorrrrrr? 🥺",
+"Amor piénsalo tiiiiii 😭",
+"No me vas a decir que sí amor? 😔",
+"Amorrrrrrr aceptame chiiiii di que síiiiii acepta a tu cachetonsito 🥹",
+"Ya dale que síiiiii andale amor y te doy unos besos ehhhhhh 😘",
+"Ya no me hagas sufrir mucho amor porfaaaa 😭💔"
+];
+
+let contador = 0;
+
+let botonNo = document.getElementById("no");
+let botonSi = document.getElementById("si");
+let mensaje = document.getElementById("mensaje");
+
+botonNo.addEventListener("mouseover", function(){
+
+    // Cambiar mensaje
+    mensaje.innerText = mensajes[contador % mensajes.length];
+    contador++;
+
+    // Mover botón
+    let x = Math.random() * 300;
+    let y = Math.random() * 150;
+
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+
+    // Hacer crecer el botón SÍ
+    let tamaño = 20 + contador * 5;
+    botonSi.style.fontSize = tamaño + "px";
+    botonSi.style.padding = (15 + contador*2) + "px " + (30 + contador*2) + "px";
+});
+
+botonSi.addEventListener("click", function(){
+    document.body.innerHTML = `
+    <h1 style="font-size:50px; color:white; text-align:center;">
+    SABÍA QUE DIRÍAS QUE SÍ 😍💖 <br><br>
+    TE AMO MUCHO 💘✨
+    </h1>
+    `;
+});
+
+</script>
+
+</body>
+</html>
